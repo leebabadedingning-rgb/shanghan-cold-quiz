@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="約 18 題，練習把外感症狀對照《傷寒論》桂枝湯、葛根湯、小青龍湯、麻黃湯、白虎湯的原文證候。僅供古典條文學習與辨證練習，不是醫療診斷，也不提供處方或劑量。">
+  <title>《傷寒論》感冒五方 辨證學習小測驗</title>
+  <style>
+    :root {
+      --bg: #f6f3ed;
+      --bg-elev: #fffcf7;
+      --text: #1c1917;
+      --text-2: #57534e;
+      --text-3: #7a746c;
+      --border: #e4ddd3;
+      --border-strong: #c9bfb2;
+      --accent: #2c5546;
+      --accent-hover: #214237;
+      --accent-soft: #e4eee9;
+      --fill-2: #ebe6dc;
+      --callout-bg: #f4efe6;
+      --callout-border: #d9cbb3;
+      --chart: #2c5546;
+      --chart-fill: rgba(44, 85, 70, 0.22);
+      --shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
+      --radius: 12px;
+      --font: "PingFang TC", "Hiragino Sans CNS", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", "Source Han Sans TC", sans-serif;
+      --measure: 42rem;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #161412;
+        --bg-elev: #1e1b18;
+        --text: #f2ede6;
+        --text-2: #c4bbb0;
+        --text-3: #9a9186;
+        --border: #3a342c;
+        --border-strong: #5a5248;
+        --accent: #8fbfa8;
+        --accent-hover: #a8d0bd;
+        --accent-soft: #24332d;
+        --fill-2: #2a2622;
+        --callout-bg: #2a241c;
+        --callout-border: #5a4a32;
+        --chart: #8fbfa8;
+        --chart-fill: rgba(143, 191, 168, 0.22);
+        --shadow: none;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 17px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: var(--measure);
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 4rem;
+    }
+    header.site {
+      padding: 0.5rem 0 1.25rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.75rem;
+    }
+    header.site h1 {
+      margin: 0 0 0.4rem;
+      font-size: 1.75rem;
+      line-height: 1.3;
+      font-weight: 650;
+      letter-spacing: 0.02em;
+    }
+    header.site .lede {
+      margin: 0;
+      color: var(--text-2);
+      font-size: 0.98rem;
+    }
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.2rem;
+      line-height: 1.35;
+      font-weight: 650;
+    }
+    h3 {
+      margin: 1.25rem 0 0.5rem;
+      font-size: 1.05rem;
+      font-weight: 650;
+    }
+    p { margin: 0 0 0.85rem; }
+    p:last-child { margin-bottom: 0; }
+    section.block {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.15rem 1.3rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow);
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+    .section-head h2 { margin: 0; }
+    .quote {
+      margin: 0.9rem 0;
+      padding: 0.15rem 0 0.15rem 1rem;
+      border-left: 3px solid var(--accent);
+      color: var(--text);
+    }
+    .quote p { margin: 0; font-size: 1.02rem; }
+    .quote cite {
+      display: block;
+      margin-top: 0.35rem;
+      font-style: normal;
+      font-size: 0.85rem;
+      color: var(--text-3);
+    }
+    ul.plain {
+      margin: 0 0 0.9rem;
+      padding: 0 0 0 1.2rem;
+    }
+    ul.plain li { margin: 0.25rem 0; }
+    .callout {
+      background: var(--callout-bg);
+      border: 1px solid var(--callout-border);
+      border-radius: 10px;
+      padding: 0.9rem 1rem;
+    }
+    .callout strong {
+      display: block;
+      margin-bottom: 0.35rem;
+      font-size: 0.95rem;
+    }
+    .callout p { margin: 0; font-size: 0.95rem; color: var(--text-2); }
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    button {
+      font-family: inherit;
+      font-size: 1rem;
+      line-height: 1.3;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      color: var(--text);
+      padding: 0.7rem 1rem;
+      min-height: 44px;
+      cursor: pointer;
+    }
+    button:hover { background: var(--fill-2); }
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    button.primary {
+      background: var(--accent);
+      border-color: transparent;
+      color: #fff;
+      font-weight: 600;
+    }
+    button.primary:hover { background: var(--accent-hover); }
+    @media (prefers-color-scheme: dark) {
+      button.primary { color: #161412; }
+    }
+    button.quiet { background: var(--fill-2); border-color: transparent; }
+    .opts {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.6rem;
+      margin: 0.9rem 0 0.4rem;
+    }
+    .opts button { text-align: left; width: 100%; }
+    .opts button.selected {
+      background: var(--accent);
+      border-color: transparent;
+      color: #fff;
+      font-weight: 600;
+    }
+    @media (prefers-color-scheme: dark) {
+      .opts button.selected { color: #161412; }
+    }
+    .q-text {
+      font-size: 1.2rem;
+      font-weight: 650;
+      line-height: 1.45;
+      margin: 0.4rem 0 0.2rem;
+    }
+    .progress {
+      height: 6px;
+      border-radius: 3px;
+      background: var(--fill-2);
+      overflow: hidden;
+      margin-bottom: 0.9rem;
+    }
+    .progress > span {
+      display: block;
+      height: 100%;
+      border-radius: 3px;
+      background: var(--chart);
+      width: 0%;
+    }
+    .type-name {
+      font-size: 1.7rem;
+      font-weight: 650;
+      line-height: 1.3;
+      margin: 0 0 0.5rem;
+    }
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 0.85rem;
+      margin: 0 0 1.1rem;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+    .toc a:hover { text-decoration: underline; }
+    .props {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0;
+      font-size: 0.98rem;
+    }
+    .props th, .props td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.45rem 0.6rem 0.45rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .props th {
+      color: var(--text-3);
+      font-weight: 500;
+      width: 8rem;
+      white-space: nowrap;
+    }
+    table.data {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      margin: 0.75rem 0 1rem;
+    }
+    table.data th, table.data td {
+      text-align: left;
+      padding: 0.5rem 0.55rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.data th {
+      color: var(--text-3);
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    table.data td.num { text-align: right; white-space: nowrap; }
+    .bars { margin: 0.5rem 0 1rem; }
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(7rem, 11rem) 1fr auto;
+      gap: 0.5rem 0.75rem;
+      align-items: center;
+      margin: 0.55rem 0;
+    }
+    .bar-label { font-size: 0.9rem; color: var(--text-2); }
+    .bar-track {
+      height: 10px;
+      background: var(--fill-2);
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--chart);
+      border-radius: 5px;
+    }
+    .bar-fill.rest { opacity: 0.55; }
+    .bar-meta { font-size: 0.85rem; color: var(--text-3); white-space: nowrap; }
+    @media (max-width: 520px) {
+      .bar-row {
+        grid-template-columns: 1fr auto;
+      }
+      .bar-label { grid-column: 1 / -1; }
+    }
+    .gauge-labels {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--text-2);
+    }
+    .radar-wrap { max-width: 420px; margin: 0 auto; }
+    .radar-wrap svg { width: 100%; height: auto; display: block; }
+    .seg {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.85rem;
+    }
+    .seg button {
+      min-width: 3.2rem;
+      padding: 0.45rem 0.85rem;
+    }
+    .seg button.on {
+      background: var(--accent);
+      border-color: transparent;
+      color: #fff;
+      font-weight: 600;
+    }
+    @media (prefers-color-scheme: dark) {
+      .seg button.on { color: #161412; }
+    }
+    details.theory {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.4rem 1.15rem 0.4rem;
+      margin-bottom: 1rem;
+    }
+    details.theory[open] { padding-bottom: 1.15rem; }
+    details.theory summary {
+      cursor: pointer;
+      font-weight: 650;
+      font-size: 1.2rem;
+      padding: 0.7rem 0;
+      list-style: none;
+    }
+    details.theory summary::-webkit-details-marker { display: none; }
+    details.theory summary::after {
+      content: " ▾";
+      color: var(--text-3);
+      font-weight: 400;
+      font-size: 0.9rem;
+    }
+    footer.site {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-3);
+      font-size: 0.85rem;
+    }
+    footer.site a { color: var(--accent); }
+    footer.site ul { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .hidden { display: none !important; }
+    noscript {
+      display: block;
+      padding: 1rem;
+      background: var(--callout-bg);
+      border: 1px solid var(--callout-border);
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+    </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <h1>《傷寒論》感冒五方 辨證學習小測驗</h1>
+      <p class="lede">約 18 題，練習把一次類似感冒的不適，對照桂枝湯、葛根湯、小青龍湯、麻黃湯、白虎湯的原文證候。僅供古典條文學習，不是診斷，也不提供處方。</p>
+    </header>
+    <noscript>這份測驗需要在瀏覽器中啟用 JavaScript。所有計算都在你的裝置上進行，不會上傳作答內容。</noscript>
+    <main id="app"></main>
+    <footer class="site">
+      <p>文獻出處（宋本《傷寒論》條文，經維基文庫核對；條號依通行 398 條編次）：</p>
+      <ul>
+        <li><a href="https://zh.wikisource.org/zh-hant/%E5%82%B7%E5%AF%92%E8%AB%96#%E8%BE%A8%E5%A4%AA%E9%99%BD%E7%97%85%E8%84%88%E8%AD%89%E4%B8%A6%E6%B2%BB%EF%BC%88%E4%B8%8A%EF%BC%89%E7%AC%AC%E4%BA%94">維基文庫《傷寒論・辨太陽病脈證並治（上）》</a>（桂枝湯第 12、13 條）</li>
+        <li><a href="https://zh.wikisource.org/zh-hant/%E5%82%B7%E5%AF%92%E8%AB%96#%E8%BE%A8%E5%A4%AA%E9%99%BD%E7%97%85%E8%84%88%E8%AD%89%E4%B8%A6%E6%B2%BB%EF%BC%88%E4%B8%AD%EF%BC%89%E7%AC%AC%E5%85%AD">維基文庫《傷寒論・辨太陽病脈證並治（中）》</a>（葛根湯第 31 條、麻黃湯第 35 條、小青龍湯第 40 條）</li>
+        <li><a href="https://zh.wikisource.org/zh-hant/%E5%82%B7%E5%AF%92%E8%AB%96#%E8%BE%A8%E5%A4%AA%E9%99%BD%E7%97%85%E8%84%88%E8%AD%89%E4%B8%A6%E6%B2%BB%EF%BC%88%E4%B8%8B%EF%BC%89%E7%AC%AC%E4%B8%83">維基文庫《傷寒論・辨太陽病脈證並治（下）》</a>（白虎湯第 176 條；並見第 170 條）</li>
+        <li><a href="https://zh.wikisource.org/zh-hant/%E5%82%B7%E5%AF%92%E8%AB%96#%E8%BE%A8%E9%99%BD%E6%98%8E%E7%97%85%E8%84%88%E8%AD%89%E4%B8%A6%E6%B2%BB%E7%AC%AC%E5%85%AB">維基文庫《傷寒論・辨陽明病脈證並治》</a>（白虎湯第 219 條）</li>
+        <li><a href="https://zh.wikisource.org/zh-hant/%E5%82%B7%E5%AF%92%E8%AB%96#%E8%BE%A8%E5%8E%A5%E9%99%B0%E7%97%85%E8%84%88%E8%AD%89%E4%B8%A6%E6%B2%BB%E7%AC%AC%E5%8D%81%E4%BA%8C">維基文庫《傷寒論・辨厥陰病脈證並治》</a>（白虎湯第 350 條）</li>
+        <li><a href="https://doi.org/10.5281/zenodo.21889088">Tao-Shanghan-Corpus（Zenodo）</a>：開源宋本條文整理，可供對照</li>
+      </ul>
+      <p>本頁為可離線開啟的單檔網頁。僅供《傷寒論》古典條文學習與辨證練習，不是醫療診斷，也不提供處方、用藥或劑量建議。</p>
+    </footer>
+  </div>
+  <script>
+(function () {
+  "use strict";
+
+  var MKEYS = ["sweat", "nosweat", "neck", "pain", "fluid", "heatsweat", "chill"];
+  var PKEYS = ["guizhi", "gegen", "xiaoql", "mahuang", "baihu"];
+  var OPTIONS = ["完全不像我", "有一點像", "蠻像我", "非常像我"];
+  var SEASON_LIST = ["春", "夏", "秋", "冬"];
+
+  /* typical: 該方具鑑別意義的高權重題。共享題不列入，以便反測。 */
+  var QUESTIONS = [
+    { text: "這次不舒服時，會自己出汗，又特別怕吹風。", m: { sweat: 3, chill: 2 }, p: { guizhi: 3 }, typical: ["guizhi"] },
+    { text: "身體發熱、會自己出汗，肚子脹脹的，身體沉重，連翻身都覺得費力。", m: { heatsweat: 3, sweat: 2 }, p: { baihu: 3 }, typical: ["baihu"] },
+    { text: "發燒時身上幾乎沒有汗，身體、腰背和關節都明顯疼痛，又覺得氣喘。", m: { nosweat: 3, pain: 3 }, p: { mahuang: 3 }, typical: ["mahuang"] },
+    { text: "從脖子到背上又緊又硬，像扳不開一樣，同時身上沒有汗，又怕風。", m: { neck: 3, nosweat: 2, chill: 1 }, p: { gegen: 3 }, typical: ["gegen"] },
+    { text: "外頭好像還沒好，卻一直咳嗽或微喘，胃窩處悶悶的、像有水氣，又想乾嘔卻吐不出什麼。", m: { fluid: 3 }, p: { xiaoql: 3 }, typical: ["xiaoql"] },
+    { text: "頭會痛，身體也發熱，同時怕吹風。", m: { chill: 2 }, p: { guizhi: 1, gegen: 1, mahuang: 1, xiaoql: 1 }, typical: [] },
+    { text: "微微發熱時會自己出汗，怕風怕冷，有時鼻子呼呼作響，或想乾嘔。", m: { sweat: 2, chill: 2 }, p: { guizhi: 3 }, typical: ["guizhi"] },
+    { text: "沒有汗，全身怕風，主要是身子痛、氣喘，脖子和背並沒有特別僵硬扳不開。", m: { nosweat: 2, pain: 2 }, p: { mahuang: 3 }, typical: ["mahuang"] },
+    { text: "咳嗽時容易帶喘，口不太渴，胃上部脹悶像有水在停著。", m: { fluid: 3 }, p: { xiaoql: 3 }, typical: ["xiaoql"] },
+    { text: "身上熱熱的，會自己出汗，並不特別怕風怕冷。", m: { heatsweat: 3, sweat: 2 }, p: { baihu: 3 }, typical: ["baihu"] },
+    { text: "發燒卻幾乎不出汗，體表的怕風怕冷還沒有解除。", m: { nosweat: 3, chill: 2 }, p: { mahuang: 2, gegen: 2, xiaoql: 2 }, typical: [] },
+    { text: "表證還沒好，又覺得小便不太暢、小腹脹滿，同時還有咳嗽或喘。", m: { fluid: 3 }, p: { xiaoql: 3 }, typical: ["xiaoql"] },
+    { text: "腰和關節特別痠痛，稍微動一動都痛，而且身上幾乎沒有汗。", m: { pain: 3, nosweat: 2 }, p: { mahuang: 3 }, typical: ["mahuang"] },
+    { text: "只是微微發熱、自己出一點汗，怕風，肚子並不脹滿沉重，也沒有全身骨節劇痛。", m: { sweat: 2, chill: 1 }, p: { guizhi: 3 }, typical: ["guizhi"] },
+    { text: "轉動頭頸時，脖子到上背又緊又痠、很不舒服，同時身上沒出汗。", m: { neck: 3, nosweat: 2 }, p: { gegen: 3 }, typical: ["gegen"] },
+    { text: "手腳發涼甚至發冷，可是身體裏面反而覺得熱。", m: { heatsweat: 3 }, p: { baihu: 3 }, typical: ["baihu"] },
+    { text: "肩頸和上背像被拉開一樣緊繃，怕風，而且沒有出汗。", m: { neck: 3, chill: 1, nosweat: 2 }, p: { gegen: 3 }, typical: ["gegen"] },
+    { text: "惡寒怕風很明顯，會想多穿一件或避開風口。", m: { chill: 3 }, p: { guizhi: 1, gegen: 1, mahuang: 1, xiaoql: 1 }, typical: [] }
+  ];
+
+  var M_LABEL = {
+    sweat: "有汗（自汗）",
+    nosweat: "無汗",
+    neck: "項背強几几",
+    pain: "身疼、骨節痛",
+    fluid: "咳喘、心下有水氣",
+    heatsweat: "身熱自汗、裏熱",
+    chill: "惡風、惡寒"
+  };
+
+  var P_INFO = {
+    guizhi: { name: "桂枝湯", area: "有汗而惡風，如太陽中風", advice: "訊號較集中在桂枝湯時，請對照第 12、13 條：重點是「汗出、惡風」，而不是無汗身疼，也不是身熱腹滿、身重難以轉側。" },
+    gegen: { name: "葛根湯", area: "項背強几几，而且無汗惡風", advice: "訊號較集中在葛根湯時，請對照第 31 條：關鍵是項背拘急加上無汗。若項背強卻反而有汗，原文第 14 條是桂枝加葛根湯，不是本方。" },
+    xiaoql: { name: "小青龍湯", area: "表證未解，又見心下有水氣、咳喘乾嘔", advice: "訊號較集中在小青龍湯時，請對照第 40、41 條：不只是表證，還有水氣、咳嗽或乾嘔。單有喘、未必就是本方。" },
+    mahuang: { name: "麻黃湯", area: "無汗而喘，身疼腰痛、骨節疼痛", advice: "訊號較集中在麻黃湯時，請對照第 35 條：無汗、身疼與喘是要點。有汗則與此條不合；項背強几几則應先想葛根湯。" },
+    baihu: { name: "白虎湯", area: "身熱自汗、腹滿身重，或厥而裏熱", advice: "訊號較集中在白虎湯時，請並讀第 176、219、350 條。第 219 條以腹滿、身重、難以轉側、自汗出為線索；大渴、脈洪大則見於白虎加人參湯，不是本方計分依據。" }
+  };
+
+  var TYPES = {
+    guizhi: {
+      name: "較接近「桂枝湯」證",
+      short: "典型線索是自己出汗、又怕風，發熱多半不盛，沒有腹滿身重，也不是無汗身疼。",
+      classic: { text: "太陽中風，陽浮而陰弱，陽浮者，熱自發，陰弱者，汗自出。嗇嗇惡寒，淅淅惡風，翕翕發熱，鼻鳴乾嘔者，桂枝湯主之。", cite: "《傷寒論》第 12 條" },
+      signs: ["第 13 條也說：「太陽病，頭痛，發熱，汗出，惡風，桂枝湯主之。」頭痛、發熱、汗出、惡風，是最簡潔的提綱。", "「像不像」的練習重點：有汗、惡風；熱勢多為翕翕發熱，可伴鼻鳴、乾嘔。"],
+      contrast: ["和麻黃湯、葛根湯最大的不同，是「有汗」對上「無汗」。第 16 條也提醒：脈浮緊、發熱汗不出者，不可與桂枝湯。", "和白虎湯雖然都可以見到汗出，但桂枝湯仍然惡風，通常沒有第 219 條那種腹滿、身重、難以轉側的描寫。"],
+      note: ["這是條文對照練習，不是建議使用桂枝湯或任何藥方。", "若症狀持續、加重，或有高燒不退、呼吸困難、胸痛，請就醫，不要自行抓藥。"]
+    },
+    gegen: {
+      name: "較接近「葛根湯」證",
+      short: "典型線索是脖子到背又緊又硬（項背強几几），而且無汗、惡風。",
+      classic: { text: "太陽病，項背強几几，無汗惡風，葛根湯主之。", cite: "《傷寒論》第 31 條" },
+      signs: ["「几几」在這裡形容項背拘急、俯仰不便，是本方最醒目的辨識點。", "第 32 條另有「太陽與陽明合病者，必自下利，葛根湯主之」，本測驗先練習第 31 條這個更常見的外感形象。"],
+      contrast: ["若項背強，卻「反汗出惡風」，第 14 條是桂枝加葛根湯，不是葛根湯。有汗、無汗，差在一個「反」字。", "和麻黃湯同屬無汗惡風，但麻黃湯以身疼、腰痛、骨節疼痛、喘為主，不一定有項背強几几。"],
+      note: ["這是條文對照練習，不是建議使用葛根湯或任何藥方。", "經方中可含麻黃等藥材，切勿自行抓藥服用。"]
+    },
+    xiaoql: {
+      name: "較接近「小青龍湯」證",
+      short: "典型線索是表證還沒解，又有心下停水：咳嗽或微喘、乾嘔，胃窩像有水氣。",
+      classic: { text: "傷寒表不解，心下有水氣，乾嘔，發熱而咳，或渴，或利，或噎，或小便不利，少腹滿，或喘者，小青龍湯主之。", cite: "《傷寒論》第 40 條" },
+      signs: ["第 41 條補充：「傷寒，心下有水氣，咳而微喘，發熱不渴。……小青龍湯主之。」咳喘而口不太渴，也常被拿來和本方一起記。", "「或渴、或利、或噎、或小便不利、少腹滿、或喘」是或然症，不必全部具備；學習時先抓住「表不解＋心下有水氣」。第 40 條的「或渴」只是或然症，和白虎加人參湯那種大渴欲飲不是同一條線索。"],
+      contrast: ["麻黃湯也可以有喘，但第 35 條寫的是無汗而喘、身疼骨節痛，沒有心下有水氣、乾嘔、咳嗽這組描寫。", "桂枝湯的乾嘔是中風證的伴隨現象，通常同時有汗出惡風，而不是水飲咳喘。"],
+      note: ["這是條文對照練習，不是建議使用小青龍湯或任何藥方。", "經方中可含麻黃等藥材，切勿自行抓藥服用。"]
+    },
+    mahuang: {
+      name: "較接近「麻黃湯」證",
+      short: "典型線索是無汗而喘，並有頭痛發熱、身疼腰痛、骨節疼痛、惡風。",
+      classic: { text: "太陽病，頭痛，發熱，身疼，腰痛，骨節疼痛，惡風，無汗而喘者，麻黃湯主之。", cite: "《傷寒論》第 35 條" },
+      signs: ["把第 35 條拆開看：頭痛發熱是太陽表證，身疼、腰痛、骨節疼痛寫出寒邪束表的疼痛，惡風、無汗而喘則是閉鬱的關鍵。", "和「有汗惡風」的桂枝湯相對，無汗是本方最重要的門檻。"],
+      contrast: ["有汗，就不是本條所寫的麻黃湯證。第 16 條也從反面說：脈浮緊、發熱汗不出，不可與桂枝湯。", "和葛根湯都可見無汗惡風，但本方重在全身疼痛與喘；項背強几几則應先對照葛根湯。和小青龍都可以見喘，但小青龍還有心下有水氣、咳、乾嘔。"],
+      note: ["這是條文對照練習，不是建議使用麻黃湯或任何藥方。", "經方中含麻黃等藥材，用錯風險高，切勿自行抓藥服用。"]
+    },
+    baihu: {
+      name: "較接近「白虎湯」證",
+      short: "典型線索是身熱而自汗，可有腹滿、身重、難以轉側；或見手足厥冷而裏熱。不是無汗的表證未解，也不用大渴、脈洪大來認定本方。",
+      classic: { text: "傷寒，脈浮滑，此以表有熱，裏有寒，白虎湯主之。", cite: "《傷寒論》第 176 條" },
+      signs: ["第 176 條是宋本白虎湯在太陽篇的主條，請先照原文讀。這條以脈浮滑立論，並寫「表有熱，裏有寒」；「裏有寒」四字歷來註家多有爭議，本頁照錄，不作改字。", "第 219 條：「三陽合病，腹滿，身重，難以轉側，口不仁，面垢，譫語，遺尿。發汗則譫語，下之則額上生汗，手足厥冷。若自汗出者，白虎湯主之。」本測驗用來練習的，是其中較可觀察的腹滿、身重、難以轉側、自汗出。", "第 350 條：「傷寒，脈滑而厥者，裏有熱，白虎湯主之。」手足厥冷而裏有熱，是白虎湯自己的條文，不是後世另加的。", "第 26 條「大汗出後，大煩渴不解，脈洪大者」，以及第 168、169、170 條的大渴、欲飲水，所主都是白虎加人參湯，本測驗不再用它們為白虎湯計分。", "第 170 條並提醒：「傷寒，脈浮，發熱無汗，其表不解，不可與白虎湯。」", "第 219 條還寫到譫語、遺尿，這已是較重的情況，本測驗不用來計分；若有神智改變、大小便失禁、高熱不退，請立即就醫。"],
+      contrast: ["和桂枝湯都可能見到汗出，但桂枝湯惡風，熱勢較輕，沒有腹滿身重、難以轉側的描寫。", "若仍是發熱無汗、表證未解，原文明確說不可與白虎湯，這時更應回到太陽表證諸方的條文去對照。", "後世常以「大熱、大汗、大渴、脈洪大」來記白虎證，那是後來的教學歸納；就宋本條文來看，大煩渴、脈洪大更接近白虎加人參湯，請分開記。"],
+      note: ["這是條文對照練習，不是建議使用白虎湯或任何藥方。", "有高熱不退、神智改變、手足厥冷或胸痛、呼吸困難，請立即就醫，不要自行抓藥。"]
+    },
+    none: {
+      name: "未明顯對應任一方",
+      short: "這次作答裡，五個方劑的訊號都還不到明顯門檻（未達 40 分），不足以判成某一方證。",
+      classic: { text: "觀其脈證，知犯何逆，隨證治之。", cite: "《傷寒論》第 16 條" },
+      signs: ["可能是症狀還不夠典型，也可能同時有好幾種線索、彼此分散。", "傷寒論的學習態度，正是先看脈證、再談對應，而不是急著歸到某一個方名。"],
+      contrast: ["可以再看一次自己勾選的題目：有汗還是無汗？有沒有項背強、身疼、咳喘水飲，或身熱自汗、腹滿身重？這些對比，是五方最基本的分界。", "若其實有明顯不適，只是和這五方都不像，代表本測驗範圍有限，不能解釋所有外感情況。"],
+      note: ["沒有對應到某一方，並不代表「沒事」，也不代表「可以自己用藥」。", "有發燒不退、呼吸困難、胸痛等情形，請立即就醫。"]
+    }
+  };
+
+  var SEASONS = {
+    "春": {
+      title: "春季・辨有汗與無汗",
+      classic: "桂枝本為解肌，若其人脈浮緊，發熱，汗不出者，不可與之也。常須識此，勿令誤也。",
+      classicCite: "《傷寒論》第 16 條",
+      tips: ["春天外感常見，學習時先問：這次是自己出汗而怕風，還是無汗而身疼、項強或喘？", "有汗、無汗是桂枝湯和麻黃湯、葛根湯的第一道分界，不必先想藥名。", "本頁只幫忙對照條文，不提供任何用藥建議。"]
+    },
+    "夏": {
+      title: "夏季・身熱自汗與表證未解",
+      classic: "傷寒，脈浮，發熱無汗，其表不解，不可與白虎湯；渴欲飲水，無表證者，白虎加人參湯主之。",
+      classicCite: "《傷寒論》第 170 條",
+      tips: ["夏天見到身熱、自汗，請先用第 170 條檢查表證是否已解，再對照第 219 條的腹滿、身重、自汗出，以及第 176、350 條。", "大渴、欲飲水數升，在宋本裡多屬白虎加人參湯（第 26、168、169、170 條），不要直接當成白虎湯的條文依據。", "高熱不退或神智改變，應立即就醫，不要自行清熱或抓藥。"]
+    },
+    "秋": {
+      title: "秋季・咳嗽也不要急著對號",
+      classic: "傷寒，心下有水氣，咳而微喘，發熱不渴。……小青龍湯主之。",
+      classicCite: "《傷寒論》第 41 條",
+      tips: ["秋天容易咳嗽，但小青龍湯條文強調的是「表不解」又有「心下有水氣」，不是所有咳嗽都對得上。", "第 41 條寫「發熱不渴」，和第 40 條「或渴」的或然症要一起看，也不要和白虎加人參湯的大渴混為一談。", "持續咳嗽、呼吸困難或胸痛，請就醫評估。"]
+    },
+    "冬": {
+      title: "冬季・無汗表證的細分",
+      classic: "太陽病，頭痛，發熱，身疼，腰痛，骨節疼痛，惡風，無汗而喘者，麻黃湯主之。",
+      classicCite: "《傷寒論》第 35 條",
+      tips: ["冬天常討論無汗惡寒的表證：身疼而喘，多對照麻黃湯；項背強几几，多對照葛根湯；若再加咳、乾嘔、水氣，則對照小青龍湯。", "這些分別是條文學習用的線索，不是自行發汗、自行用麻黃的理由。", "經方中含麻黃等藥材，切勿自行抓藥服用。"]
+    }
+  };
+
+  function currentSeason() {
+    var mo = new Date().getMonth() + 1;
+    if (mo >= 3 && mo <= 5) return "春";
+    if (mo >= 6 && mo <= 8) return "夏";
+    if (mo >= 9 && mo <= 11) return "秋";
+    return "冬";
+  }
+
+  function level(v) {
+    if (v < 30) return "平穩";
+    if (v < 50) return "輕微";
+    if (v < 70) return "偏明顯";
+    return "明顯";
+  }
+
+  function analyze(answers) {
+    var m = {}, mMax = {}, p = {}, pMax = {};
+    MKEYS.forEach(function (k) { m[k] = 0; mMax[k] = 0; });
+    PKEYS.forEach(function (k) { p[k] = 0; pMax[k] = 0; });
+    QUESTIONS.forEach(function (q, i) {
+      var a = answers[i] != null ? answers[i] : 0;
+      MKEYS.forEach(function (k) {
+        var w = (q.m && q.m[k]) || 0;
+        m[k] += w * a;
+        mMax[k] += w * 3;
+      });
+      PKEYS.forEach(function (k) {
+        var w = (q.p && q.p[k]) || 0;
+        p[k] += w * a;
+        pMax[k] += w * 3;
+      });
+    });
+    MKEYS.forEach(function (k) { m[k] = mMax[k] > 0 ? Math.round((m[k] / mMax[k]) * 100) : 0; });
+    PKEYS.forEach(function (k) { p[k] = pMax[k] > 0 ? Math.round((p[k] / pMax[k]) * 100) : 0; });
+    var types = {};
+    PKEYS.forEach(function (k) { types[k] = p[k]; });
+    var order = PKEYS.slice().sort(function (a, b) {
+      if (types[b] !== types[a]) return types[b] - types[a];
+      return PKEYS.indexOf(a) - PKEYS.indexOf(b);
+    });
+    var top = order[0];
+    var primary = types[top] >= 40 ? top : "none";
+    var secondary = order.filter(function (k) { return k !== primary && types[k] >= 30; }).slice(0, 2);
+    var exterior = Math.round((m.nosweat + m.chill) / 2);
+    var interior = m.heatsweat;
+    var diff = interior - exterior;
+    var pos = Math.max(0, Math.min(100, 50 + diff / 2));
+    return { m: m, p: p, types: types, primary: primary, secondary: secondary, pos: pos, diff: diff, exterior: exterior, interior: interior, topFormula: top, pMax: pMax };
+  }
+
+  function biasText(exterior, interior) {
+    var diff = interior - exterior;
+    if (exterior < 30 && interior < 30) return "表寒與裏熱的訊號都不明顯，這次作答還看不出清楚的偏向。";
+    if (exterior >= 30 && interior >= 30 && Math.abs(diff) < 15)
+      return "惡寒無汗與身熱自汗、裏熱的訊號同時出現，線索比較夾雜。學習上更要先分清表證是否已解，也不要把不同條文硬併成一方。";
+    if (diff > 0) return "偏向裏熱的一側：身熱自汗、腹滿身重或厥而裏熱的訊號較多，適合拿白虎湯第 176、219、350 條來對照；仍須檢查有沒有「表不解」的無汗惡寒。";
+    return "偏向表寒的一側：惡風惡寒、無汗的訊號較多，適合拿桂枝、葛根、麻黃、小青龍等太陽條文來對照，並繼續分辨有汗還是無汗。";
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function listHtml(items) {
+    return "<ul class=\"plain\">" + items.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
+  }
+
+  function quoteHtml(text, cite) {
+    return "<blockquote class=\"quote\"><p>" + esc(text) + "</p><cite>" + esc(cite) + "</cite></blockquote>";
+  }
+
+  function disclaimerHtml() {
+    return "<div class=\"callout\" role=\"note\"><strong>本頁僅供《傷寒論》古典條文學習與辨證練習，不是醫療診斷，也不提供處方、用藥或劑量建議。</strong><p>有發燒不退、呼吸困難、胸痛等情形請立即就醫。經方中含麻黃等藥材，切勿自行抓藥服用。這是依原文證候設計的簡化練習，不能取代醫師診察。所有計算都在你的裝置上進行，不會上傳作答內容。</p></div>";
+  }
+
+  function theoryInnerHtml() {
+    return (
+      "<p>本測驗選《傷寒論》裡五個常被拿來對照外感（類似感冒、發熱惡寒）的方證，用選擇題練習「這組症狀比較接近哪一條原文」。計分是規則加權，不是即時 AI 判斷。題目只採用該方自己的條文線索，不用其他方的條文來給這個方加分。</p>" +
+      "<table class=\"data\"><thead><tr><th>方證</th><th>主要條文</th><th>本測驗的用法</th></tr></thead><tbody>" +
+      "<tr><td>桂枝湯</td><td>第 12、13 條</td><td>練習「汗出、惡風」的太陽中風形象</td></tr>" +
+      "<tr><td>葛根湯</td><td>第 31 條</td><td>練習「項背強几几，無汗惡風」；並提醒第 14 條有汗者不是本方</td></tr>" +
+      "<tr><td>小青龍湯</td><td>第 40、41 條</td><td>練習「表不解」又見心下有水氣、咳喘乾嘔</td></tr>" +
+      "<tr><td>麻黃湯</td><td>第 35 條</td><td>練習「無汗而喘」與身疼、腰痛、骨節疼痛</td></tr>" +
+      "<tr><td>白虎湯</td><td>第 176、219、350 條（並參第 170 條）</td><td>練習身熱自汗、腹滿身重，或厥而裏熱；不用第 26、168–170 條的大渴、脈洪大來為本方計分</td></tr>" +
+      "</tbody></table>" +
+      "<p>每題四個選項分別計 0 到 3 分，乘上該題對各方或證候特徵的權重，再換算成 0 到 100 分。主要對應以五方分數最高且達到 40 分者為準；未達 40 分則顯示「未明顯對應任一方」。次要傾向為其餘達到 30 分者（最多兩個）。</p>" +
+      "<p>長條圖呈現七項證候特徵（有汗、無汗、項背強、身疼骨節痛、咳喘水飲、身熱自汗與裏熱、惡風惡寒）。量表把「惡寒無汗」和「身熱自汗、裏熱」放在同一軸上，幫助分辨表寒與裏熱的偏向。五角形雷達圖則對應五個方證的相對分數。</p>" +
+      quoteHtml("太陽中風，陽浮而陰弱，陽浮者，熱自發，陰弱者，汗自出。嗇嗇惡寒，淅淅惡風，翕翕發熱，鼻鳴乾嘔者，桂枝湯主之。", "《傷寒論》第 12 條") +
+      quoteHtml("太陽病，項背強几几，無汗惡風，葛根湯主之。", "《傷寒論》第 31 條") +
+      quoteHtml("太陽病，頭痛，發熱，身疼，腰痛，骨節疼痛，惡風，無汗而喘者，麻黃湯主之。", "《傷寒論》第 35 條") +
+      quoteHtml("傷寒表不解，心下有水氣，乾嘔，發熱而咳，或渴，或利，或噎，或小便不利，少腹滿，或喘者，小青龍湯主之。", "《傷寒論》第 40 條") +
+      quoteHtml("傷寒，脈浮滑，此以表有熱，裏有寒，白虎湯主之。", "《傷寒論》第 176 條") +
+      quoteHtml("三陽合病，腹滿，身重，難以轉側，口不仁，面垢，譫語，遺尿。……若自汗出者，白虎湯主之。", "《傷寒論》第 219 條") +
+      quoteHtml("傷寒，脈滑而厥者，裏有熱，白虎湯主之。", "《傷寒論》第 350 條") +
+      "<p>說明：條號依通行宋本 398 條編次。維基文庫正文在前段多未標條號，第 176、219、350 條可見「一七六」「二一九」「三五〇」等數字。第 176 條「裏有寒」歷來有爭議，本頁照錄原文，不作改字。本測驗只涵蓋這五方，不能解釋所有外感或內傷情況，更不是診斷或處方工具。</p>"
+    );
+  }
+
+  function radarSvg(values) {
+    var cx = 200, cy = 155, R = 96;
+    var names = PKEYS.map(function (k) { return P_INFO[k].name; });
+    function pt(i, r) {
+      var a = ((-90 + i * 72) * Math.PI) / 180;
+      return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+    }
+    function ring(r) {
+      return [0, 1, 2, 3, 4].map(function (i) { return pt(i, r).join(","); }).join(" ");
+    }
+    var shape = values.map(function (v, i) { return pt(i, (R * v) / 100).join(","); }).join(" ");
+    var rings = [25, 50, 75, 100].map(function (g) {
+      return "<polygon points=\"" + ring((R * g) / 100) + "\" fill=\"none\" stroke=\"var(--border)\" stroke-width=\"1\"/>";
+    }).join("");
+    var axes = [0, 1, 2, 3, 4].map(function (i) {
+      var xy = pt(i, R);
+      return "<line x1=\"" + cx + "\" y1=\"" + cy + "\" x2=\"" + xy[0] + "\" y2=\"" + xy[1] + "\" stroke=\"var(--border)\" stroke-width=\"1\"/>";
+    }).join("");
+    var dots = values.map(function (v, i) {
+      var xy = pt(i, (R * v) / 100);
+      return "<circle cx=\"" + xy[0] + "\" cy=\"" + xy[1] + "\" r=\"4\" fill=\"var(--chart)\"/>";
+    }).join("");
+    var labels = names.map(function (n, i) {
+      var xy = pt(i, R + 28);
+      var a = ((-90 + i * 72) * Math.PI) / 180;
+      var c = Math.cos(a);
+      var anchor = c > 0.3 ? "start" : c < -0.3 ? "end" : "middle";
+      return "<text x=\"" + xy[0] + "\" y=\"" + xy[1] + "\" text-anchor=\"" + anchor + "\" font-size=\"14\" fill=\"var(--text)\">" + esc(n) + "</text>" +
+        "<text x=\"" + xy[0] + "\" y=\"" + (xy[1] + 16) + "\" text-anchor=\"" + anchor + "\" font-size=\"12\" fill=\"var(--text-3)\">" + values[i] + "</text>";
+    }).join("");
+    return "<div class=\"radar-wrap\"><svg viewBox=\"0 0 400 320\" width=\"100%\" role=\"img\" aria-label=\"五方證候雷達圖\">" +
+      rings + axes +
+      "<polygon points=\"" + shape + "\" fill=\"var(--chart-fill)\" stroke=\"var(--chart)\" stroke-width=\"2\" stroke-linejoin=\"round\"/>" +
+      dots + labels + "</svg></div>";
+  }
+
+  function gaugeSvg(pos) {
+    var x = 20 + (560 * pos) / 100;
+    return "<div><svg viewBox=\"0 0 600 40\" width=\"100%\" role=\"img\" aria-label=\"表裏偏向\">" +
+      "<rect x=\"20\" y=\"16\" width=\"560\" height=\"8\" rx=\"4\" fill=\"var(--fill-2)\"/>" +
+      "<line x1=\"300\" y1=\"8\" x2=\"300\" y2=\"32\" stroke=\"var(--border-strong)\" stroke-width=\"2\"/>" +
+      "<circle cx=\"" + x + "\" cy=\"20\" r=\"11\" fill=\"var(--chart)\" stroke=\"var(--bg-elev)\" stroke-width=\"3\"/>" +
+      "</svg><div class=\"gauge-labels\"><span>偏表寒（惡寒、無汗）</span><span>不明顯</span><span>偏裏熱（身熱自汗）</span></div></div>";
+  }
+
+  var state = {
+    stage: "intro",
+    idx: 0,
+    answers: QUESTIONS.map(function () { return null; }),
+    season: currentSeason()
+  };
+
+  var app = document.getElementById("app");
+
+  function begin() {
+    state.answers = QUESTIONS.map(function () { return null; });
+    state.idx = 0;
+    state.stage = "quiz";
+    render();
+  }
+
+  function restart() {
+    state.answers = QUESTIONS.map(function () { return null; });
+    state.idx = 0;
+    state.season = currentSeason();
+    state.stage = "intro";
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function pick(v) {
+    state.answers[state.idx] = v;
+    if (state.idx < QUESTIONS.length - 1) {
+      state.idx += 1;
+      render();
+    } else {
+      state.stage = "result";
+      render();
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function back() {
+    if (state.idx > 0) {
+      state.idx -= 1;
+      render();
+    } else {
+      state.stage = "intro";
+      render();
+    }
+  }
+
+  function renderIntro() {
+    app.innerHTML =
+      "<section class=\"block\"><h2>開始之前</h2>" +
+      "<p>請回想最近一次類似感冒、發燒或怕冷怕風的不適（若正在不舒服，也可以用此刻的感覺來練習）。依第一直覺選出最像的一項。一次一題，共 " + QUESTIONS.length + " 題，可以隨時回上一題修改。</p>" +
+      listHtml(["這是《傷寒論》方證條文的對照練習，不是在幫你選方吃藥。", "五方：桂枝湯、葛根湯、小青龍湯、麻黃湯、白虎湯。", "請特別留意有汗還是無汗、項背是否強急、有沒有咳喘水飲，以及是否身熱自汗、腹滿身重。"]) +
+      quoteHtml("觀其脈證，知犯何逆，隨證治之。", "《傷寒論》第 16 條") +
+      "<div class=\"btns\"><button type=\"button\" class=\"primary\" id=\"btn-start\">開始測驗</button></div>" +
+      "</section>" +
+      "<section class=\"block\"><h2>注意事項</h2>" + disclaimerHtml() + "</section>" +
+      "<details class=\"theory\" id=\"basis\"><summary>理論依據</summary>" + theoryInnerHtml() + "</details>";
+    document.getElementById("btn-start").addEventListener("click", begin);
+  }
+
+  function renderQuiz() {
+    var q = QUESTIONS[state.idx];
+    var total = QUESTIONS.length;
+    var n = state.idx + 1;
+    var pct = Math.round((state.idx / total) * 100);
+    var current = state.answers[state.idx];
+    var opts = OPTIONS.map(function (label, v) {
+      var on = current === v ? " on" : "";
+      return "<button type=\"button\" class=\"" + on + "\" data-value=\"" + v + "\">" + esc(label) + "</button>";
+    }).join("");
+    app.innerHTML =
+      "<section class=\"block\" aria-live=\"polite\">" +
+      "<div class=\"section-head\"><h2>第 " + n + " / " + total + " 題</h2></div>" +
+      "<div class=\"progress\" role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"" + pct + "\"><span style=\"width:" + pct + "%\"></span></div>" +
+      "<p>回想這次（或最近一次）不舒服，下面這句話像當時的情況嗎？</p>" +
+      "<p class=\"q-text\" id=\"question-text\">" + esc(q.text) + "</p>" +
+      "<div class=\"opts\" id=\"options\">" + opts + "</div>" +
+      "<div class=\"btns\">" +
+      "<button type=\"button\" id=\"btn-back\">上一題</button>" +
+      "<button type=\"button\" class=\"quiet\" id=\"btn-restart\">重新開始</button>" +
+      "</div></section>";
+    Array.prototype.forEach.call(document.querySelectorAll("#options button"), function (btn) {
+      btn.addEventListener("click", function () { pick(Number(btn.getAttribute("data-value"))); });
+    });
+    document.getElementById("btn-back").addEventListener("click", back);
+    document.getElementById("btn-restart").addEventListener("click", restart);
+  }
+
+  function renderResult() {
+    var result = analyze(state.answers.map(function (a) { return a == null ? 0 : a; }));
+    var typeInfo = TYPES[result.primary];
+    var yyLabel = (result.exterior < 30 && result.interior < 30) ? "偏向不明顯" : (result.diff > 0 ? "偏裏熱的一側" : "偏表寒的一側");
+    var phaseLabel = result.p[result.topFormula] >= 30
+      ? P_INFO[result.topFormula].name + "（" + result.p[result.topFormula] + " 分）"
+      : "彼此都還不明顯";
+    var secValue = result.secondary.length > 0
+      ? result.secondary.map(function (k) { return TYPES[k].name + "（" + level(result.types[k]) + "）"; }).join("、")
+      : "沒有明顯的次要對應";
+    var secList = result.secondary.length > 0
+      ? listHtml(result.secondary.map(function (k) { return TYPES[k].name + "：" + TYPES[k].short; }))
+      : "";
+    var barsData = MKEYS.map(function (k) {
+      return { label: M_LABEL[k], value: result.m[k], display: result.m[k] + " 分", meta: level(result.m[k]) };
+    }).sort(function (a, b) { return b.value - a.value; });
+    var maxM = Math.max.apply(null, MKEYS.map(function (k) { return result.m[k]; }));
+    var bars = "<div class=\"bars\">" + barsData.map(function (b, i) {
+      var rest = (maxM >= 30 && i > 0) ? " rest" : "";
+      return "<div class=\"bar-row\"><div class=\"bar-label\">" + esc(b.label) + "</div>" +
+        "<div class=\"bar-track\"><div class=\"bar-fill" + rest + "\" style=\"width:" + b.value + "%\"></div></div>" +
+        "<div class=\"bar-meta\">" + esc(b.display) + "・" + esc(b.meta) + "</div></div>";
+    }).join("") + "</div>";
+    var phaseAdvice = result.p[result.topFormula] >= 30
+      ? P_INFO[result.topFormula].advice
+      : "五方的訊號都還不高，還沒有明顯偏向某一方證。";
+    var phaseRows = PKEYS.map(function (k) {
+      return "<tr><td>" + esc(P_INFO[k].name) + "</td><td>" + esc(P_INFO[k].area) + "</td><td class=\"num\">" + result.p[k] + "・" + level(result.p[k]) + "</td></tr>";
+    }).join("");
+    var secCare = "";
+    if (result.secondary.length > 0) {
+      secCare = "<h3>兼顧次要對應</h3>" + listHtml(result.secondary.map(function (k) {
+        return P_INFO[k].name + "：" + TYPES[k].short;
+      }));
+    }
+    var season = SEASONS[state.season];
+    var seg = "<div class=\"seg\" role=\"tablist\" aria-label=\"季節\">" + SEASON_LIST.map(function (s) {
+      var on = s === state.season ? " on" : "";
+      return "<button type=\"button\" class=\"" + on + "\" data-season=\"" + s + "\" aria-pressed=\"" + (s === state.season) + "\">" + s + "</button>";
+    }).join("") + "</div>";
+
+    app.innerHTML =
+      "<nav aria-label=\"結果目錄\"><ul class=\"toc\">" +
+      "<li><a href=\"#type\">辨證總覽</a></li>" +
+      "<li><a href=\"#yinyang\">表裏偏向</a></li>" +
+      "<li><a href=\"#qxj\">證候特徵</a></li>" +
+      "<li><a href=\"#phase\">五方對照</a></li>" +
+      "<li><a href=\"#care\">學習筆記</a></li>" +
+      "<li><a href=\"#season\">四時對照</a></li>" +
+      "<li><a href=\"#basis\">理論依據</a></li>" +
+      "<li><a href=\"#note\">注意事項</a></li>" +
+      "</ul></nav>" +
+      "<section class=\"block\" id=\"type\"><div class=\"section-head\"><h2>辨證總覽</h2>" +
+      "<button type=\"button\" class=\"quiet\" id=\"btn-retest-top\">重新測驗</button></div>" +
+      "<p class=\"type-name\" id=\"primary-type\">" + esc(typeInfo.name) + "</p>" +
+      "<p>" + esc(typeInfo.short) + "</p>" +
+      quoteHtml(typeInfo.classic.text, typeInfo.classic.cite) +
+      "<table class=\"props\"><tbody>" +
+      "<tr><th>主要對應</th><td>" + esc(typeInfo.name) + "</td></tr>" +
+      "<tr><th>次要對應</th><td id=\"secondary-type\">" + esc(secValue) + "</td></tr>" +
+      "<tr><th>表裏偏向</th><td>" + esc(yyLabel) + "</td></tr>" +
+      "<tr><th>五方訊號最多</th><td>" + esc(phaseLabel) + "</td></tr>" +
+      "</tbody></table>" + secList + "</section>" +
+      "<section class=\"block\" id=\"yinyang\"><h2>表裏偏向</h2>" + gaugeSvg(result.pos) +
+      "<p>" + esc(biasText(result.exterior, result.interior)) + "</p></section>" +
+      "<section class=\"block\" id=\"qxj\"><h2>證候特徵</h2>" + bars +
+      "<p>分數越高，代表該項證候在你的作答裡出現得越多。這是條文對照用的練習分數，不是檢驗數值，也不是診斷。</p></section>" +
+      "<section class=\"block\" id=\"phase\"><h2>五方對照</h2>" +
+      radarSvg(PKEYS.map(function (k) { return result.p[k]; })) +
+      "<table class=\"data\"><thead><tr><th>方證</th><th>關注線索</th><th>訊號</th></tr></thead><tbody>" + phaseRows + "</tbody></table>" +
+      "<p>" + esc(phaseAdvice) + "</p>" +
+      "<p>圖中五個角分別是桂枝湯、葛根湯、小青龍湯、麻黃湯、白虎湯。分數只表示和該方原文證候的相近程度，不是建議使用該方。</p></section>" +
+      "<section class=\"block\" id=\"care\"><h2>學習筆記</h2>" +
+      "<p>以下整理這次主要對應的辨識要點與相近方差別，方便對照原文。不含任何藥方、劑量或服用建議。</p>" +
+      "<h3>辨識要點</h3>" + listHtml(typeInfo.signs) +
+      "<h3>相近方比較</h3>" + listHtml(typeInfo.contrast) +
+      "<h3>學習時請記住</h3>" + listHtml(typeInfo.note) +
+      secCare + "</section>" +
+      "<section class=\"block\" id=\"season\"><h2>四時對照</h2>" + seg +
+      "<p id=\"season-title\">" + esc(season.title) + "</p>" +
+      quoteHtml(season.classic, season.classicCite) +
+      "<div id=\"season-tips\">" + listHtml(season.tips) + "</div>" +
+      "<p>給你的提醒：" + esc(typeInfo.note[typeInfo.note.length - 1]) + "</p>" +
+      "</section>" +
+      "<details class=\"theory\" id=\"basis\"><summary>理論依據</summary>" + theoryInnerHtml() + "</details>" +
+      "<section class=\"block\" id=\"note\"><h2>注意事項</h2>" + disclaimerHtml() +
+      "<div class=\"btns\"><button type=\"button\" class=\"quiet\" id=\"btn-retest-bottom\">重新測驗</button></div></section>";
+
+    document.getElementById("btn-retest-top").addEventListener("click", restart);
+    document.getElementById("btn-retest-bottom").addEventListener("click", restart);
+    Array.prototype.forEach.call(document.querySelectorAll("#season .seg button"), function (btn) {
+      btn.addEventListener("click", function () {
+        state.season = btn.getAttribute("data-season");
+        render();
+        var el = document.getElementById("season");
+        if (el) el.scrollIntoView({ block: "start" });
+      });
+    });
+  }
+
+  function render() {
+    if (state.stage === "intro") renderIntro();
+    else if (state.stage === "quiz") renderQuiz();
+    else renderResult();
+  }
+
+  window.__QUIZ__ = { analyze: analyze, QUESTIONS: QUESTIONS, state: state, TYPES: TYPES, PKEYS: PKEYS, MKEYS: MKEYS, render: render };
+  render();
+})();
+  </script>
+</body>
+</html>
